@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Dashboard Kegiatan Siswa Kelas 5 — SDIT MTA Sukoharjo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold-500: #d4af37;
+      --gold-300: #fcd34d;
+      --bg-cream: #f4f8f6;
+      --surface: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: rgba(6, 78, 59, 0.14);
+      --shadow-lux: 0 14px 34px -10px rgba(6, 78, 59, 0.18), 0 4px 12px -4px rgba(212, 175, 55, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(5, 150, 105, 0.14), transparent 40%),
+        var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: linear-gradient(125deg, var(--emerald-950) 0%, var(--emerald-900) 58%, #0b3b2e 100%);
+      color: #ffffff;
+      border-bottom: 2px solid rgba(252, 211, 77, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+
+    .logo-frame {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: #ffffff; border: 1.5px solid var(--gold-300);
+      padding: 4px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-300); font-weight: 700;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; color: #ffffff;
+    }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .user-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #fef9c3;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+
+    .btn-gold { background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--emerald-950); }
+    .btn-emerald { background: linear-gradient(135deg, var(--emerald-700), var(--emerald-900)); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--emerald-900); border: 1px solid var(--border-soft); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(252, 211, 77, 0.4); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 56px; }
+
+    .glass-card {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: 18px; box-shadow: var(--shadow-lux); padding: 22px;
+    }
+
+    .login-wrap { max-width: 460px; margin: 28px auto; }
+    .role-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--emerald-50); padding: 5px; border-radius: 12px; margin-bottom: 18px;
+    }
+    .role-tab {
+      border: none; background: transparent; padding: 10px; border-radius: 9px;
+      font-family: inherit; font-weight: 700; font-size: 13px; color: var(--emerald-900); cursor: pointer;
+    }
+    .role-tab.active {
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-900)); color: #ffffff;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field-label { font-size: 13px; font-weight: 700; color: var(--emerald-950); }
+    .select-control, .input-control, .textarea-control {
+      font-family: inherit; font-size: 13.5px; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid rgba(6, 78, 59, 0.22); background: #ffffff; width: 100%;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card {
+      background: #ffffff; border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--gold-500); border-radius: 14px; padding: 16px;
+    }
+    .kpi-value { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; color: var(--emerald-900); }
+
+    .two-col { display: grid; grid-template-columns: 350px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-soft); background: #ffffff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: var(--emerald-900); color: #ffffff; text-align: left; padding: 10px 12px; }
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(6, 78, 59, 0.08); }
+
+    .activity-card {
+      background: #ffffff; border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--emerald-700); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .activity-title { font-weight: 700; color: var(--emerald-900); margin-bottom: 10px; }
+    .sholat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    .sholat-box { background: var(--emerald-50); border-radius: 10px; padding: 8px 10px; }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .badge-open { background: #dcfce7; color: #166534; }
+    .badge-pending { background: #f1f5f9; color: #475569; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--emerald-950); color: #ffffff;
+      border-left: 4px solid var(--gold-300); padding: 12px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; display: none; z-index: 99;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+    .hint-text { font-size: 12px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="logo-frame">
+          <svg viewBox="0 0 120 145" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8 H112 V82 C112 116 60 138 60 138 C60 138 8 116 8 82 Z" fill="#76b82a" stroke="#0b5d1e" stroke-width="6"/>
+            <polygon points="16,96 60,54 104,96" fill="#fff200" stroke="#111827" stroke-width="2.5"/>
+            <text x="60" y="64" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="33" font-weight="900" fill="#ffffff" stroke="#111827" stroke-width="2.5" paint-order="stroke">SDIT</text>
+            <text x="60" y="114" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="27" font-weight="900" fill="#ffffff" stroke="#111827" stroke-width="2.2" paint-order="stroke">MTA</text>
+            <text x="60" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#111827">SUKOHARJO</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-kicker">SDIT MTA Sukoharjo &bull; Kelas 5A, 5B &amp; 5C</div>
+          <div class="brand-title">Monitoring Kegiatan Liburan Siswa Kelas 5</div>
+        </div>
+      </div>
+
+      <div class="header-actions" id="sessionBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginScreen" class="login-wrap">
+      <div class="glass-card">
+        <h2 style="font-family:'Playfair Display',serif; color:var(--emerald-900); margin-bottom:6px;">Masuk ke Aplikasi</h2>
+        <p class="hint-text" style="margin-bottom:16px;">Pilih akses Wali Kelas (Password Admin) atau Siswa (Nama &amp; NISN).</p>
+
+        <div class="role-tabs">
+          <button type="button" class="role-tab active" id="tabLoginStudent" onclick="selectLoginRole('student')">
+            <i class="fa-solid fa-user-graduate"></i> Login Siswa
+          </button>
+          <button type="button" class="role-tab" id="tabLoginAdmin" onclick="selectLoginRole('admin')">
+            <i class="fa-solid fa-user-shield"></i> Wali Kelas (Admin)
+          </button>
+        </div>
+
+        <form id="formLoginStudent" onsubmit="handleLoginStudent(event)">
+          <div class="field-group">
+            <label class="field-label" for="loginNamaSiswa">Nama Lengkap Siswa</label>
+            <input type="text" id="loginNamaSiswa" class="input-control" placeholder="Ketik nama lengkap sesuai data sekolah" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="loginNisnSiswa">NISN</label>
+            <input type="text" id="loginNisnSiswa" class="input-control" placeholder="Masukkan nomor NISN" required />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center; padding:11px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk Portal Siswa
+          </button>
+        </form>
+
+        <form id="formLoginAdmin" class="hidden" onsubmit="handleLoginAdmin(event)">
+          <div class="field-group">
+            <label class="field-label" for="loginAdminPass">Password Admin Wali Kelas</label>
+            <input type="password" id="loginAdminPass" class="input-control" placeholder="Masukkan password admin" required />
+          </div>
+          <button type="submit" class="btn btn-emerald" style="width:100%; justify-content:center; padding:11px;">
+            <i class="fa-solid fa-key"></i> Masuk Dashboard Wali Kelas
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="adminScreen" class="hidden">
+      <div class="glass-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <select id="filterKelas" class="select-control" style="width:auto;" onchange="renderAdmin()">
+            <option value="ALL">Semua Kelas (5A, 5B, 5C)</option>
+            <option value="5A">Kelas 5A</option>
+            <option value="5B">Kelas 5B</option>
+            <option value="5C">Kelas 5C</option>
+          </select>
+          <select id="filterJadwal" class="select-control" style="width:auto;" onchange="renderAdmin()"></select>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="refreshSessionData(true)"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button type="button" class="btn btn-emerald" onclick="addStudentPrompt()"><i class="fa-solid fa-user-plus"></i> Tambah Siswa + NISN</button>
+          <button type="button" class="btn btn-gold" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> Ekspor CSV</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="hint-text">Partisipasi Lapor</div><div class="kpi-value" id="kpiLapor">0 / 0</div></div>
+        <div class="kpi-card"><div class="hint-text">Rata-Rata Sholat</div><div class="kpi-value" id="kpiSholat">0%</div></div>
+        <div class="kpi-card"><div class="hint-text">Murojaah Pagi/Sore</div><div class="kpi-value" id="kpiMurojaah">0%</div></div>
+        <div class="kpi-card"><div class="hint-text">Refleksi Terisi</div><div class="kpi-value" id="kpiRefleksi">0</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="glass-card">
+          <h3 style="font-family:'Playfair Display',serif; color:var(--emerald-900); margin-bottom:12px;">Rilis Jadwal Harian</h3>
+          <form onsubmit="handleAddJadwal(event)">
+            <div class="field-group"><label class="field-label">Judul Hari</label><input type="text" id="jdlJudul" class="input-control" placeholder="Hari ke-2 Liburan" required /></div>
+            <div class="field-group"><label class="field-label">Tanggal</label><input type="date" id="jdlTanggal" class="input-control" required /></div>
+            <div class="field-group"><label class="field-label">Target Harian</label><input type="text" id="jdlTarget" class="input-control" placeholder="Sholat 5 waktu, murojaah, bantu ortu" required /></div>
+            <div class="field-group">
+              <label class="field-label">Status</label>
+              <select id="jdlStatus" class="select-control">
+                <option value="OPEN">OPEN</option>
+                <option value="CLOSED">CLOSED</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-emerald" style="width:100%; justify-content:center;">Simpan Jadwal</button>
+          </form>
+          <div id="jadwalListAdmin" style="margin-top:16px; display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="font-family:'Playfair Display',serif; color:var(--emerald-900); margin-bottom:12px;">Rekap Progres Siswa</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Kelas</th><th>Nama Siswa</th><th>NISN</th><th>Status</th><th>Sholat</th><th>Murojaah</th></tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studentScreen" class="hidden" style="max-width:860px; margin:0 auto;">
+      <div class="glass-card">
+        <h2 style="font-family:'Playfair Display',serif; color:var(--emerald-900); margin-bottom:4px;">Jurnal Kegiatan Harian Siswa</h2>
+        <p class="hint-text" id="studentIdentityText" style="margin-bottom:16px;"></p>
+
+        <form onsubmit="handleSubmitJurnal(event)">
+          <div class="field-group">
+            <label class="field-label" for="stJadwal">Pilih Hari Liburan (Dirilis Guru)</label>
+            <select id="stJadwal" class="select-control" onchange="loadExistingJurnal()" required></select>
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-title">1. Sholat 5 Waktu</div>
+            <div class="sholat-grid" id="sholatGrid"></div>
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-title">2. Murojaah Pagi &amp; Sore</div>
+            <div style="display:flex; gap:18px; margin-bottom:10px;">
+              <label><input type="checkbox" id="murPagi" /> Murojaah Pagi</label>
+              <label><input type="checkbox" id="murSore" /> Murojaah Sore</label>
+            </div>
+            <input type="text" id="murSurat" class="input-control" placeholder="Surat / Juz yang dimurojaah" />
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-title">3. Membantu Orangtua</div>
+            <label style="display:block; margin-bottom:8px;"><input type="checkbox" id="bantuOrtu" /> Sudah membantu orangtua</label>
+            <input type="text" id="detailBantu" class="input-control" placeholder="Contoh: Menyapu, merapikan kamar" />
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-title">4. Belajar</div>
+            <label style="display:block; margin-bottom:8px;"><input type="checkbox" id="sudahBelajar" /> Sudah belajar hari ini</label>
+            <input type="text" id="detailBelajar" class="input-control" placeholder="Materi atau buku yang dipelajari" />
+          </div>
+
+          <div class="activity-card">
+            <div class="activity-title">5. Refleksi Harian (Hal Menarik Hari Ini)</div>
+            <textarea id="refleksiHarian" rows="3" class="textarea-control" placeholder="Ceritakan hal menarik yang didapatkan hari ini..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center; padding:12px;">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Laporan Harian
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyjFH86ImckItrOGRXTlIm5mvumPESCn9M-aKX1LezVqXPWVweoKwPSbgX116zVZAqFA/exec';
+    const ADMIN_PASS_CLIENT = 'sditmta5';
+    const SHOLAT = [
+      { k: 'shubuh', l: 'Shubuh' },
+      { k: 'dzuhur', l: 'Dzuhur' },
+      { k: 'ashar', l: 'Ashar' },
+      { k: 'maghrib', l: 'Maghrib' },
+      { k: 'isya', l: 'Isya' }
+    ];
+
+    let session = { role: null, pass: '', student: null };
+    let db = { siswa: [], jadwal: [], jurnal: [] };
+
+    function toast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function esc(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function selectLoginRole(role) {
+      const isAdmin = role === 'admin';
+      document.getElementById('tabLoginStudent').classList.toggle('active', !isAdmin);
+      document.getElementById('tabLoginAdmin').classList.toggle('active', isAdmin);
+      document.getElementById('formLoginStudent').classList.toggle('hidden', isAdmin);
+      document.getElementById('formLoginAdmin').classList.toggle('hidden', !isAdmin);
+    }
+
+    function renderSessionBar() {
+      const bar = document.getElementById('sessionBar');
+      if (!session.role) {
+        bar.innerHTML = '<span class="user-chip">Belum Login</span>';
+        return;
+      }
+      const label = session.role === 'admin'
+        ? 'Wali Kelas (Admin)'
+        : `${session.student.Nama_Lengkap} (${session.student.Kelas})`;
+      bar.innerHTML = `
+        <span class="user-chip">${esc(label)}</span>
+        <button type="button" class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+      `;
+    }
+
+    function logout() {
+      session = { role: null, pass: '', student: null };
+      db = { siswa: [], jadwal: [], jurnal: [] };
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('adminScreen').classList.add('hidden');
+      document.getElementById('studentScreen').classList.add('hidden');
+      renderSessionBar();
+    }
+
+    async function handleLoginAdmin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('loginAdminPass').value.trim();
+      if (pass !== ADMIN_PASS_CLIENT) {
+        toast('Password admin salah');
+        return;
+      }
+      toast('Memverifikasi akses Wali Kelas...');
+      const url = `${SCRIPT_URL}?role=admin&pass=${encodeURIComponent(pass)}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.status !== 'success') {
+        toast(data.message || 'Gagal login admin');
+        return;
+      }
+      session = { role: 'admin', pass, student: null };
+      db = { siswa: data.siswa || [], jadwal: data.jadwal || [], jurnal: data.jurnal || [] };
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminScreen').classList.remove('hidden');
+      document.getElementById('studentScreen').classList.add('hidden');
+      renderSessionBar();
+      populateAdminFilters();
+      renderAdmin();
+      toast('Berhasil masuk sebagai Wali Kelas');
+    }
+
+    async function handleLoginStudent(e) {
+      e.preventDefault();
+      const nama = document.getElementById('loginNamaSiswa').value.trim();
+      const nisn = document.getElementById('loginNisnSiswa').value.trim();
+      toast('Memeriksa Nama & NISN...');
+      const url = `${SCRIPT_URL}?role=student&nama=${encodeURIComponent(nama)}&nisn=${encodeURIComponent(nisn)}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      const data = await res.json();
+      if (data.status !== 'success') {
+        toast(data.message || 'Nama atau NISN tidak cocok');
+        return;
+      }
+      session = { role: 'student', pass: '', student: data.student };
+      db = { siswa: [data.student], jadwal: data.jadwal || [], jurnal: data.jurnal || [] };
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminScreen').classList.add('hidden');
+      document.getElementById('studentScreen').classList.remove('hidden');
+      document.getElementById('studentIdentityText').textContent =
+        `Siswa: ${data.student.Nama_Lengkap} | Kelas: ${data.student.Kelas} | NISN: ${data.student.NISN}`;
+      renderSessionBar();
+      populateStudentJadwal();
+      loadExistingJurnal();
+      toast(`Selamat datang, ${data.student.Nama_Lengkap}`);
+    }
+
+    async function refreshSessionData(notify = false) {
+      if (session.role === 'admin') {
+        const res = await fetch(`${SCRIPT_URL}?role=admin&pass=${encodeURIComponent(session.pass)}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data.status === 'success') {
+          db = { siswa: data.siswa || [], jadwal: data.jadwal || [], jurnal: data.jurnal || [] };
+          populateAdminFilters();
+          renderAdmin();
+          if (notify) toast('Data diperbarui');
+        }
+      }
+    }
+
+    function populateAdminFilters() {
+      const sel = document.getElementById('filterJadwal');
+      sel.innerHTML = db.jadwal.map(j =>
+        `<option value="${esc(j.ID_Jadwal)}">${esc(j.Judul_Hari)} (${esc(j.Status_Rilis)})</option>`
+      ).join('');
+    }
+
+    function renderAdmin() {
+      const kelas = document.getElementById('filterKelas').value;
+      const jdlId = document.getElementById('filterJadwal').value;
+
+      document.getElementById('jadwalListAdmin').innerHTML = db.jadwal.map(j => {
+        const isOpen = String(j.Status_Rilis).toUpperCase() === 'OPEN';
+        return `
+          <div style="border:1px solid var(--border-soft); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; background:#fff;">
+            <div>
+              <b>${esc(j.Judul_Hari)}</b><br/>
+              <span class="hint-text">${esc(String(j.Tanggal || '').slice(0, 10))} &bull; ${esc(j.Target_Harian || '')}</span>
+            </div>
+            <button type="button" class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="toggleJadwal('${esc(j.ID_Jadwal)}', '${isOpen ? 'CLOSED' : 'OPEN'}')">
+              ${isOpen ? 'OPEN (Kunci)' : 'CLOSED (Rilis)'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const listSiswa = db.siswa.filter(s => kelas === 'ALL' || String(s.Kelas) === kelas);
+      const dayJurnal = db.jurnal.filter(r => !jdlId || String(r.ID_Jadwal) === String(jdlId));
+
+      let lapor = 0, sholatSum = 0, murCount = 0, refCount = 0;
+      document.getElementById('adminTableBody').innerHTML = listSiswa.map(s => {
+        const entry = dayJurnal.find(r => String(r.ID_Siswa) === String(s.ID_Siswa));
+        if (!entry) {
+          return `<tr><td>${esc(s.Kelas)}</td><td><b>${esc(s.Nama_Lengkap)}</b></td><td>${esc(s.NISN)}</td><td><span class="badge badge-pending">Belum</span></td><td>-</td><td>-</td></tr>`;
+        }
+        lapor++;
+        const vals = [entry.Shubuh, entry.Dzuhur, entry.Ashar, entry.Maghrib, entry.Isya];
+        const okSholat = vals.filter(v => v && !String(v).toLowerCase().includes('belum')).length;
+        sholatSum += (okSholat / 5) * 100;
+        const pOk = String(entry.Murojaah_Pagi) === 'true';
+        const sOk = String(entry.Murojaah_Sore) === 'true';
+        if (pOk || sOk) murCount++;
+        if (String(entry.Refleksi_Harian || '').trim()) refCount++;
+        return `
+          <tr>
+            <td>${esc(s.Kelas)}</td>
+            <td><b>${esc(s.Nama_Lengkap)}</b></td>
+            <td>${esc(s.NISN)}</td>
+            <td><span class="badge badge-open">Tuntas</span></td>
+            <td>${okSholat}/5</td>
+            <td>${pOk ? 'Pagi ' : ''}${sOk ? 'Sore' : ''}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('kpiLapor').textContent = `${lapor} / ${listSiswa.length}`;
+      document.getElementById('kpiSholat').textContent = `${lapor ? Math.round(sholatSum / lapor) : 0}%`;
+      document.getElementById('kpiMurojaah').textContent = `${lapor ? Math.round((murCount / lapor) * 100) : 0}%`;
+      document.getElementById('kpiRefleksi').textContent = `${refCount}`;
+    }
+
+    async function handleAddJadwal(e) {
+      e.preventDefault();
+      const id = 'JDL-' + Date.now().toString().slice(-5);
+      const payload = {
+        action: 'addJadwal',
+        adminPass: session.pass,
+        data: {
+          id,
+          judul: document.getElementById('jdlJudul').value.trim(),
+          tanggal: document.getElementById('jdlTanggal').value,
+          target: document.getElementById('jdlTarget').value.trim(),
+          status: document.getElementById('jdlStatus').value
+        }
+      };
+      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+      e.target.reset();
+      toast('Jadwal disimpan');
+      setTimeout(() => refreshSessionData(false), 800);
+    }
+
+    async function toggleJadwal(idJadwal, status) {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({ action: 'toggleJadwal', adminPass: session.pass, idJadwal, status })
+      });
+      toast(`Status diubah ke ${status}`);
+      setTimeout(() => refreshSessionData(false), 800);
+    }
+
+    async function addStudentPrompt() {
+      const kelas = prompt('Masukkan Kelas (5A / 5B / 5C):', '5A');
+      if (!kelas) return;
+      const nama = prompt('Masukkan Nama Lengkap Siswa:');
+      if (!nama) return;
+      const nisn = prompt('Masukkan NISN Siswa:');
+      if (!nisn) return;
+
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({
+          action: 'importSiswa',
+          adminPass: session.pass,
+          data: [{ id: `${kelas}-${Date.now().toString().slice(-4)}`, kelas, nama: nama.trim(), nisn: nisn.trim() }]
+        })
+      });
+      toast('Data siswa + NISN dikirim');
+      setTimeout(() => refreshSessionData(false), 800);
+    }
+
+    function populateStudentJadwal() {
+      const sel = document.getElementById('stJadwal');
+      if (!db.jadwal.length) {
+        sel.innerHTML = '<option value="">Belum ada jadwal OPEN</option>';
+        return;
+      }
+      sel.innerHTML = db.jadwal.map(j =>
+        `<option value="${esc(j.ID_Jadwal)}">${esc(j.Judul_Hari)} — ${esc(j.Target_Harian || '')}</option>`
+      ).join('');
+    }
+
+    function loadExistingJurnal() {
+      const idJadwal = document.getElementById('stJadwal').value;
+      const row = db.jurnal.find(r => String(r.ID_Jadwal) === String(idJadwal));
+      if (!row) return;
+      SHOLAT.forEach(s => {
+        const key = s.k.charAt(0).toUpperCase() + s.k.slice(1);
+        document.getElementById('sh_' + s.k).value = row[key] || 'Berjamaah di Masjid';
+      });
+      document.getElementById('murPagi').checked = String(row.Murojaah_Pagi) === 'true';
+      document.getElementById('murSore').checked = String(row.Murojaah_Sore) === 'true';
+      document.getElementById('murSurat').value = row.Surat_Murojaah || '';
+      document.getElementById('bantuOrtu').checked = String(row.Membantu_Ortu) === 'true';
+      document.getElementById('detailBantu').value = row.Detail_Bantu || '';
+      document.getElementById('sudahBelajar').checked = String(row.Belajar) === 'true';
+      document.getElementById('detailBelajar').value = row.Detail_Belajar || '';
+      document.getElementById('refleksiHarian').value = row.Refleksi_Harian || '';
+    }
+
+    async function handleSubmitJurnal(e) {
+      e.preventDefault();
+      const idJadwal = document.getElementById('stJadwal').value;
+      if (!idJadwal) { toast('Tidak ada jadwal aktif'); return; }
+
+      const payload = {
+        action: 'submitJurnal',
+        data: {
+          idJadwal,
+          kelas: session.student.Kelas,
+          idSiswa: session.student.ID_Siswa,
+          namaSiswa: session.student.Nama_Lengkap,
+          nisn: session.student.NISN,
+          shubuh: document.getElementById('sh_shubuh').value,
+          dzuhur: document.getElementById('sh_dzuhur').value,
+          ashar: document.getElementById('sh_ashar').value,
+          maghrib: document.getElementById('sh_maghrib').value,
+          isya: document.getElementById('sh_isya').value,
+          murojaahPagi: document.getElementById('murPagi').checked,
+          murojaahSore: document.getElementById('murSore').checked,
+          suratMurojaah: document.getElementById('murSurat').value.trim(),
+          membantuOrtu: document.getElementById('bantuOrtu').checked,
+          detailBantu: document.getElementById('detailBantu').value.trim(),
+          belajar: document.getElementById('sudahBelajar').checked,
+          detailBelajar: document.getElementById('detailBelajar').value.trim(),
+          refleksi: document.getElementById('refleksiHarian').value.trim()
+        }
+      };
+
+      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+      toast('Alhamdulillah, laporan harian tersimpan');
+    }
+
+    function exportCSV() {
+      if (!db.jurnal.length) { toast('Belum ada data laporan'); return; }
+      const headers = ['Timestamp', 'Kelas', 'Nama_Siswa', 'NISN', 'Shubuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya', 'Murojaah_Pagi', 'Murojaah_Sore', 'Refleksi_Harian'];
+      const lines = [headers.join(','), ...db.jurnal.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Rekap_Liburan_Kelas5.csv';
+      a.click();
+    }
+
+    document.getElementById('sholatGrid').innerHTML = SHOLAT.map(s => `
+      <div class="sholat-box">
+        <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">${s.l}</label>
+        <select id="sh_${s.k}" class="select-control" style="padding:7px; font-size:12px;">
+          <option value="Berjamaah di Masjid">Berjamaah di Masjid</option>
+          <option value="Berjamaah di Rumah">Berjamaah di Rumah</option>
+          <option value="Tidak Jamaah di Rumah">Tidak Jamaah di Rumah</option>
+          <option value="Belum / Berhalangan">Belum / Berhalangan</option>
+        </select>
+      </div>
+    `).join('');
+    document.getElementById('jdlTanggal').valueAsDate = new Date();
+    renderSessionBar();
+  </script>
+</body>
+</html>
